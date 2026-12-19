@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { DatabaseConfigNotice } from "@/components/DatabaseConfigNotice";
 import { LoginClient } from "@/components/LoginClient";
 import { getCurrentUser } from "@/lib/current-user";
 import { DEMO_USERS, ensureSeedData } from "@/lib/seed";
@@ -10,7 +11,14 @@ interface LoginPageProps {
 }
 
 export default async function LoginPage({ searchParams }: LoginPageProps) {
-  await ensureSeedData();
+  try {
+    await ensureSeedData();
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "Failed to connect to MongoDB.";
+    return <DatabaseConfigNotice message={message} />;
+  }
+
   const user = await getCurrentUser();
   const params = await searchParams;
   const nextPath =
