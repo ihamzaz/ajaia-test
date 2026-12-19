@@ -1,0 +1,9 @@
+Walkthrough Video URL: [PASTE YOUR UNLISTED LOOM OR YOUTUBE URL HERE]
+
+Suggested 3-5 Minute Walkthrough Outline:
+1. Quick intro & login (show 1-click demo accounts on /login).
+2. Dashboard overview: "All", "Owned by me", and "Shared with me" tabs + search.
+3. Create a new document, rename inline, format with Headings, Bold/Italic/Underline, Lists, save & refresh to prove MongoDB persistence.
+4. Import a .md or .docx file -> opens directly as an editable rich-text doc.
+5. Sharing flow: Share doc with Alex (Editor) and Samira (Viewer), switch demo account in top-right menu, show Viewer read-only enforcement vs Editor edit access.
+6. Brief wrap-up: Key architecture tradeoffs (MongoDB + TipTap, intentionally skipping external file CDN & live CRDTs), and how AI tools were used & verified.
